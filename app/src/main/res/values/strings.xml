@@ -12,4 +12,5 @@
     <string name="view_students_title">Saved Students</string>
     <string name="view_students_subtitle">Records retrieved from the students collection in Cloud Firestore.</string>
     <string name="btn_refresh">Refresh</string>
+    <string name="status_ready">Enter a student name and section, then tap Save Student.</string>
 </resources>
