@@ -1,0 +1,26 @@
+# Gradle / Android Studio
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Firebase configuration - each developer uses their own file.
+# Download google-services.json from your Firebase project and place it in app/
+app/google-services.json
+google-services.json
+
+# Signing / secrets - never commit these
+*.jks
+*.keystore
+keystore.properties
+*.pem
+*.key
+
+# OS files
+.DS_Store
+Thumbs.db
