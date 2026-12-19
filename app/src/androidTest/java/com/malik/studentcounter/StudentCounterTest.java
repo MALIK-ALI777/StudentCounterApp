@@ -22,6 +22,11 @@ import androidx.test.runner.screenshot.ScreenCaptureProcessor;
 import androidx.test.runner.screenshot.ScreenCapture;
 import androidx.test.runner.screenshot.Screenshot;
 
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.QuerySnapshot;
+
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -29,6 +34,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Collections;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Instrumented test that runs the four required Assignment 04 test cases
@@ -50,6 +56,8 @@ public class StudentCounterTest {
 
     @Test
     public void assignment04_allFourTestCases() throws Exception {
+        clearPreviousTestData();
+
         ActivityScenario<MainActivity> scenario =
                 ActivityScenario.launch(MainActivity.class);
 
@@ -81,6 +89,22 @@ public class StudentCounterTest {
         takeScreenshot("students-screen");
 
         scenario.close();
+    }
+
+    /**
+     * Removes records left by a previous CI run so the sequence always
+     * starts at Student-01. The records created by this run are kept.
+     */
+    private void clearPreviousTestData() throws Exception {
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        QuerySnapshot existing = Tasks.await(
+                db.collection("students").get(), 30, TimeUnit.SECONDS);
+        for (QueryDocumentSnapshot document : existing) {
+            Tasks.await(document.getReference().delete(),
+                    30, TimeUnit.SECONDS);
+        }
+        Tasks.await(db.collection("counters").document("studentCounter")
+                .delete(), 30, TimeUnit.SECONDS);
     }
 
     private void saveStudent(String name, String section, String expectedId,

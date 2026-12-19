@@ -74,5 +74,6 @@ jobs:
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/androidTest-results/**
+            app/build/outputs/connected_android_test_additional_output/**
             app/build/reports/androidTests/**
           if-no-files-found: warn
