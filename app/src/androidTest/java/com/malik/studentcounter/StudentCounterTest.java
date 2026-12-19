@@ -18,7 +18,7 @@ import android.os.Bundle;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
-import androidx.test.runner.screenshot.BasicScreenCaptureProcessor;
+import androidx.test.runner.screenshot.ScreenCaptureProcessor;
 import androidx.test.runner.screenshot.ScreenCapture;
 import androidx.test.runner.screenshot.Screenshot;
 
@@ -26,6 +26,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Collections;
 
@@ -144,8 +145,16 @@ public class StudentCounterTest {
             ScreenCapture capture = Screenshot.capture();
             capture.setName(name);
             capture.setFormat(Bitmap.CompressFormat.PNG);
-            capture.process(Collections.singleton(
-                    new BasicScreenCaptureProcessor(dir)));
+            File screenshotFile = new File(dir, name + ".png");
+            ScreenCaptureProcessor processor = screenCapture -> {
+                try (FileOutputStream out =
+                             new FileOutputStream(screenshotFile)) {
+                    screenCapture.getBitmap()
+                            .compress(Bitmap.CompressFormat.PNG, 100, out);
+                }
+                return screenshotFile.getAbsolutePath();
+            };
+            capture.process(Collections.singleton(processor));
         } catch (IOException e) {
             throw new AssertionError("Screenshot failed: " + name, e);
         }
