@@ -75,7 +75,6 @@ an ID, and the sequence survives app restarts, reinstalls and device changes.
 
 ## Screenshots
 
-> Replace the placeholder images below with real screenshots before submission.
 
 | Input Screen | Saved Students Screen |
 |---|---|
