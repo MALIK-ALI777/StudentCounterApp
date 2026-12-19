@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Student Counter</string>
+    <string name="main_title">Student Counter</string>
+    <string name="main_subtitle">Save student records to Cloud Firestore with sequential IDs (Student-01, Student-02, ...).</string>
+    <string name="label_student_name">Student Name</string>
+    <string name="label_section">Section</string>
+    <string name="hint_student_name">e.g. Malik Ali Hassan</string>
+    <string name="hint_section">e.g. 7A</string>
+    <string name="btn_save_student">Save Student</string>
+    <string name="btn_view_students">View Students</string>
+    <string name="view_students_title">Saved Students</string>
+    <string name="view_students_subtitle">Records retrieved from the students collection in Cloud Firestore.</string>
+    <string name="btn_refresh">Refresh</string>
+</resources>

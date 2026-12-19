@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#0F4C5C</color>
+    <color name="primary_dark">#0A3642</color>
+    <color name="accent">#E36414</color>
+    <color name="text_secondary">#5A6B73</color>
+    <color name="divider">#D8E1E5</color>
+    <color name="launcher_background">#0F4C5C</color>
+</resources>
