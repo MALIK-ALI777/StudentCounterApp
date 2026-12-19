@@ -100,13 +100,13 @@ public class StudentCounterTest {
     /** Polls the status TextView until it contains the expected text. */
     private void waitForStatus(String expected) throws Exception {
         long deadline = System.currentTimeMillis() + TIMEOUT_MS;
-        AssertionError lastError = null;
+        Throwable lastError = null;
         while (System.currentTimeMillis() < deadline) {
             try {
                 onView(withId(R.id.tvStatus))
                         .check(matches(withText(containsString(expected))));
                 return;
-            } catch (AssertionError e) {
+            } catch (AssertionError | RuntimeException e) {
                 lastError = e;
                 Thread.sleep(1_000);
             }
@@ -118,12 +118,12 @@ public class StudentCounterTest {
     /** Polls until a view with the exact text is displayed. */
     private void waitForText(String text) throws Exception {
         long deadline = System.currentTimeMillis() + TIMEOUT_MS;
-        AssertionError lastError = null;
+        Throwable lastError = null;
         while (System.currentTimeMillis() < deadline) {
             try {
                 onView(withText(text)).check(matches(isDisplayed()));
                 return;
-            } catch (AssertionError e) {
+            } catch (AssertionError | RuntimeException e) {
                 lastError = e;
                 Thread.sleep(1_000);
             }
