@@ -48,6 +48,8 @@
         android:dividerHeight="1dp" />
 
     <Button
+            android:backgroundTint="#0F4C5C"
+            android:textColor="#FFFFFF"
         android:id="@+id/btnRefresh"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

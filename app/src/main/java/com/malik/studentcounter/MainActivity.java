@@ -2,7 +2,9 @@ package com.malik.studentcounter;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -61,6 +63,31 @@ public class MainActivity extends AppCompatActivity {
         tvStatus = findViewById(R.id.tvStatus);
 
         db = FirebaseFirestore.getInstance();
+
+        // Clear any validation error as soon as the user starts correcting
+        // the input, so a stale error never stays on screen.
+        TextWatcher clearErrorWatcher = new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start,
+                                          int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start,
+                                      int before, int count) {
+                etStudentName.setError(null);
+                etSection.setError(null);
+                if (tvStatus.getText().toString().startsWith("Please enter")) {
+                    tvStatus.setText(R.string.status_ready);
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        };
+        etStudentName.addTextChangedListener(clearErrorWatcher);
+        etSection.addTextChangedListener(clearErrorWatcher);
 
         btnSaveStudent.setOnClickListener(v -> saveStudent());
         btnViewStudents.setOnClickListener(v ->
