@@ -1,0 +1,17 @@
+rules_version = '2';
+
+// DEVELOPMENT / ASSIGNMENT USE ONLY.
+// These rules allow unauthenticated read/write access so the assignment can
+// be demonstrated without a login system. They are NOT suitable for a
+// production application: a real app must require Firebase Authentication
+// and restrict each user to their own data.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /students/{studentId} {
+      allow read, write: if true;
+    }
+    match /counters/{counterId} {
+      allow read, write: if true;
+    }
+  }
+}
